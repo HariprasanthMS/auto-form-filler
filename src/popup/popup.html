@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <div class="header">
+      <h1>Auto Form Filler</h1>
+    </div>
+
+    <div id="no-profile" class="section" style="display:none;">
+      <p class="info-text">Set up your profile to start auto-filling forms.</p>
+      <button id="btn-setup" class="btn btn-primary">Open Settings</button>
+    </div>
+
+    <div id="main-view" class="section">
+      <button id="btn-fill" class="btn btn-primary btn-large">
+        <span id="btn-fill-text">Auto-fill This Page</span>
+        <span id="btn-fill-spinner" class="spinner" style="display:none;"></span>
+      </button>
+      <div id="status" class="status"></div>
+    </div>
+
+    <div class="footer">
+      <a id="link-settings" href="#">Settings</a>
+    </div>
+  </div>
+  <script src="../../dist/popup.js"></script>
+</body>
+</html>

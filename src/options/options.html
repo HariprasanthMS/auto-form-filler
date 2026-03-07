@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto Form Filler - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Auto Form Filler</h1>
+      <p class="subtitle">Enter your details once. Auto-fill every application.</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="profile">Profile</button>
+      <button class="tab" data-tab="settings">LLM Settings</button>
+    </nav>
+
+    <!-- Profile Tab -->
+    <div id="tab-profile" class="tab-content active">
+      <!-- Personal Info -->
+      <section class="card">
+        <h2>Personal Information</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" placeholder="John">
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" placeholder="Doe">
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="john.doe@example.com">
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" placeholder="+1 (555) 123-4567">
+          </div>
+          <div class="form-group">
+            <label for="linkedIn">LinkedIn URL</label>
+            <input type="url" id="linkedIn" placeholder="https://linkedin.com/in/johndoe">
+          </div>
+          <div class="form-group">
+            <label for="website">Website</label>
+            <input type="url" id="website" placeholder="https://johndoe.com">
+          </div>
+          <div class="form-group">
+            <label for="github">GitHub</label>
+            <input type="url" id="github" placeholder="https://github.com/johndoe">
+          </div>
+        </div>
+      </section>
+
+      <!-- Address -->
+      <section class="card">
+        <h2>Address</h2>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="street">Street</label>
+            <input type="text" id="street" placeholder="123 Main St">
+          </div>
+          <div class="form-group">
+            <label for="city">City</label>
+            <input type="text" id="city" placeholder="San Francisco">
+          </div>
+          <div class="form-group">
+            <label for="state">State / Province</label>
+            <input type="text" id="state" placeholder="CA">
+          </div>
+          <div class="form-group">
+            <label for="zipCode">Zip Code</label>
+            <input type="text" id="zipCode" placeholder="94102">
+          </div>
+          <div class="form-group">
+            <label for="country">Country</label>
+            <input type="text" id="country" placeholder="United States">
+          </div>
+        </div>
+      </section>
+
+      <!-- Summary -->
+      <section class="card">
+        <h2>Professional Summary</h2>
+        <div class="form-group full-width">
+          <textarea id="summary" rows="4" placeholder="Brief professional summary..."></textarea>
+        </div>
+      </section>
+
+      <!-- Work Experience -->
+      <section class="card">
+        <h2>Work Experience</h2>
+        <div id="experience-list"></div>
+        <button id="add-experience" class="btn btn-secondary btn-small">+ Add Experience</button>
+      </section>
+
+      <!-- Education -->
+      <section class="card">
+        <h2>Education</h2>
+        <div id="education-list"></div>
+        <button id="add-education" class="btn btn-secondary btn-small">+ Add Education</button>
+      </section>
+
+      <!-- Skills -->
+      <section class="card">
+        <h2>Skills</h2>
+        <div class="form-group full-width">
+          <label for="skills">Comma-separated list</label>
+          <input type="text" id="skills" placeholder="JavaScript, Python, React, SQL, Project Management">
+        </div>
+      </section>
+
+      <!-- Languages -->
+      <section class="card">
+        <h2>Languages</h2>
+        <div id="languages-list"></div>
+        <button id="add-language" class="btn btn-secondary btn-small">+ Add Language</button>
+      </section>
+
+      <!-- Certifications -->
+      <section class="card">
+        <h2>Certifications</h2>
+        <div id="certifications-list"></div>
+        <button id="add-certification" class="btn btn-secondary btn-small">+ Add Certification</button>
+      </section>
+
+      <!-- Work Authorization -->
+      <section class="card">
+        <h2>Work Authorization</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="authorized">
+              Authorized to work in target country
+            </label>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="requireSponsorship">
+              Require visa sponsorship
+            </label>
+          </div>
+          <div class="form-group">
+            <label for="visaStatus">Visa Status</label>
+            <input type="text" id="visaStatus" placeholder="e.g., H-1B, Green Card, Citizen">
+          </div>
+        </div>
+      </section>
+
+      <!-- Demographics (Optional) -->
+      <section class="card">
+        <h2>Demographics <span class="optional">(Optional - EEO)</span></h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="gender">Gender</label>
+            <input type="text" id="gender" placeholder="e.g., Male, Female, Non-binary">
+          </div>
+          <div class="form-group">
+            <label for="ethnicity">Ethnicity</label>
+            <input type="text" id="ethnicity" placeholder="e.g., Asian, White, Hispanic">
+          </div>
+          <div class="form-group">
+            <label for="veteranStatus">Veteran Status</label>
+            <input type="text" id="veteranStatus" placeholder="e.g., Not a veteran">
+          </div>
+          <div class="form-group">
+            <label for="disabilityStatus">Disability Status</label>
+            <input type="text" id="disabilityStatus" placeholder="e.g., No disability">
+          </div>
+        </div>
+      </section>
+
+      <!-- Custom Fields -->
+      <section class="card">
+        <h2>Custom Fields</h2>
+        <p class="help-text">Add any additional fields you frequently encounter.</p>
+        <div id="custom-fields-list"></div>
+        <button id="add-custom-field" class="btn btn-secondary btn-small">+ Add Field</button>
+      </section>
+
+      <div class="actions">
+        <button id="save-profile" class="btn btn-primary">Save Profile</button>
+        <span id="save-status" class="save-status"></span>
+      </div>
+    </div>
+
+    <!-- Settings Tab -->
+    <div id="tab-settings" class="tab-content">
+      <section class="card">
+        <h2>AI Provider</h2>
+        <p class="help-text">
+          Chrome AI (Gemini Nano) runs on-device for free. If unavailable, configure a cloud API as fallback.
+        </p>
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="preferChromeAI" checked>
+            Prefer Chrome AI (on-device, free)
+          </label>
+        </div>
+        <div id="chrome-ai-status" class="ai-status"></div>
+      </section>
+
+      <section class="card">
+        <h2>Cloud API (Fallback)</h2>
+        <p class="help-text">
+          OpenAI-compatible endpoint. Works with OpenAI, Groq, Together AI, Ollama, LM Studio, etc.
+        </p>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="cloudApiEndpoint">API Endpoint</label>
+            <input type="url" id="cloudApiEndpoint" placeholder="https://api.openai.com/v1/chat/completions">
+          </div>
+          <div class="form-group full-width">
+            <label for="cloudApiKey">API Key</label>
+            <input type="password" id="cloudApiKey" placeholder="sk-...">
+          </div>
+          <div class="form-group">
+            <label for="cloudModel">Model</label>
+            <input type="text" id="cloudModel" placeholder="gpt-4o-mini">
+          </div>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button id="save-settings" class="btn btn-primary">Save Settings</button>
+        <span id="settings-save-status" class="save-status"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../dist/options.js"></script>
+</body>
+</html>
