@@ -11,7 +11,11 @@ export type FieldType =
   | 'checkbox'
   | 'checkbox-group'
   | 'file'
-  | 'hidden';
+  | 'hidden'
+  | 'contenteditable';
+
+/** Whether the element is a native form control or a custom ARIA widget. */
+export type FieldSource = 'native' | 'custom';
 
 export interface FieldOption {
   value: string;
@@ -23,6 +27,10 @@ export interface FormFieldInfo {
   elementId: string;
   name: string;
   type: FieldType;
+  /** The raw input type attribute (e.g., 'month', 'datetime-local'). */
+  subType: string;
+  /** Whether this is a native form element or a custom ARIA widget. */
+  source: FieldSource;
   label: string;
   placeholder: string;
   ariaLabel: string;

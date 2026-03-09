@@ -1,14 +1,19 @@
 import * as esbuild from 'esbuild';
 
 const isWatch = process.argv.includes('--watch');
+const isTest = process.argv.includes('--test');
+
+const entryPoints = isTest
+  ? { 'test-bundle': 'src/tests/test-bundle.ts' }
+  : {
+      'service-worker': 'src/background/service-worker.ts',
+      'content': 'src/content/index.ts',
+      'popup': 'src/popup/popup.ts',
+      'options': 'src/options/options.ts',
+    };
 
 const buildOptions = {
-  entryPoints: {
-    'service-worker': 'src/background/service-worker.ts',
-    'content': 'src/content/index.ts',
-    'popup': 'src/popup/popup.ts',
-    'options': 'src/options/options.ts',
-  },
+  entryPoints,
   bundle: true,
   outdir: 'dist',
   format: 'iife',

@@ -24,12 +24,9 @@ import { BackgroundToContentMessage } from '../types/messages';
       }
 
       if (message.type === 'FILL_FIELDS') {
-        try {
-          const result = fillFormFields(message.mappings);
-          sendResponse({ type: 'FILL_COMPLETE', ...result });
-        } catch (e) {
-          sendResponse({ type: 'ERROR', error: (e as Error).message });
-        }
+        fillFormFields(message.mappings)
+          .then((result) => sendResponse({ type: 'FILL_COMPLETE', ...result }))
+          .catch((e) => sendResponse({ type: 'ERROR', error: (e as Error).message }));
         return true;
       }
     }
